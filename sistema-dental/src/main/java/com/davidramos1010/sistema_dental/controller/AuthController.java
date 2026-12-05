@@ -1,5 +1,6 @@
 package com.davidramos1010.sistema_dental.controller;
 
+import com.davidramos1010.sistema_dental.dto.GoogleLoginRequest;
 import com.davidramos1010.sistema_dental.dto.LoginRequest;
 import com.davidramos1010.sistema_dental.dto.LoginResponse;
 import com.davidramos1010.sistema_dental.dto.MensajeResponse;
@@ -35,6 +36,11 @@ public class AuthController {
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest req) {
         return authService.login(req);
+    }
+
+    @PostMapping("/google")
+    public LoginResponse loginGoogle(@Valid @RequestBody GoogleLoginRequest req) {
+        return authService.loginGoogle(req.credential());
     }
 
     @PostMapping("/registro")

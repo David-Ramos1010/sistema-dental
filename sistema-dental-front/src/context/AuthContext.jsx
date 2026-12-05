@@ -1,7 +1,11 @@
 //Guarda la sesión en localStorage y genera un avatar SVG con las iniciales del usuario para la barra superior
 
+//Guarda la sesión en localStorage y genera un avatar SVG con las iniciales del usuario para la barra superior
+
 import { createContext, useContext, useState } from "react";
 import { authApi } from "../services/api";
+
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8089/api";
 
 const AuthContext = createContext(null);
 
@@ -51,6 +55,19 @@ export function AuthProvider({ children }) {
         return guardarSesion(data);
     };
 
+    const iniciarSesionConGoogle = async (credential) => {
+        const res = await fetch(`${API_BASE}/auth/google`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ credential }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            throw new Error(data.mensaje || data.message || "Error al iniciar sesión con Google");
+        }
+        return guardarSesion(data);
+    };
+
     const registrarPaciente = async (datos) => {
         const data = await authApi.register(datos);
         if (data?.token || data?.accessToken) {
@@ -72,7 +89,7 @@ export function AuthProvider({ children }) {
     };
 
     return (
-        <AuthContext.Provider value={{ usuario, iniciarSesion, registrarPaciente, cerrarSesion }}>
+        <AuthContext.Provider value={{ usuario, iniciarSesion, iniciarSesionConGoogle, registrarPaciente, cerrarSesion }}>
             {children}
         </AuthContext.Provider>
     );
