@@ -83,7 +83,7 @@ public class AuthService {
                 return nuevo;
             });
 
-            if (Boolean.FALSE.equals(u.getActivo())) {
+            if (!u.isActivo()) {
                 throw new ReglaNegocioException("La cuenta está desactivada");
             }
 
