@@ -34,7 +34,7 @@ export default function ResetPasswordPage() {
 
         setCargando(true);
         try {
-            await authApi.resetPassword({ token: token.trim(), newPassword: password });
+            await authApi.resetPassword({ token: token.trim(), nuevaPassword: password });
             setExito("Contraseña actualizada correctamente. Redirigiendo...");
             setTimeout(() => navigate("/login"), 2000);
         } catch (err) {
