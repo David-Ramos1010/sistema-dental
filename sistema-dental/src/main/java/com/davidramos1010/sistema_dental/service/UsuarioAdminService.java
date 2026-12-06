@@ -34,6 +34,7 @@ public class UsuarioAdminService {
     private final EspecialidadRepository especialidadRepository;
     private final PasswordEncoder passwordEncoder;
     private final UsuarioActual usuarioActual;
+    private final EmailService emailService;
 
     @Transactional(readOnly = true)
     public PageResponse<UsuarioAdminResponse> listar(String q, String rol, Boolean activo, Pageable pageable) {
@@ -90,6 +91,11 @@ public class UsuarioAdminService {
             d.setCedula(cedula);
             dentistaRepository.save(d);
         }
+
+        if ("ADMIN".equalsIgnoreCase(rol.getNombre())) {
+            emailService.enviarConfirmacionRegistro(u.getEmail(), u.getNombre(), "Administrador");
+        }
+
         return aResponse(u);
     }
 

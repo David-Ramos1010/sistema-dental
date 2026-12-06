@@ -40,4 +40,12 @@ public class EmailService {
                         + enlace + "\n\n"
                         + "Si no fuiste tú, ignora este mensaje.");
     }
+
+    public void enviarConfirmacionRegistro(String para, String nombre, String rol) {
+        enviar(para, "Confirmación de cuenta - Clínica Dental",
+                "Hola " + nombre + ",\n\n"
+                        + "Tu cuenta ha sido registrada exitosamente en el Sistema de Clínica Dental con el rol de: " + rol + ".\n"
+                        + "Ya puedes iniciar sesión con tu correo (" + para + ") o utilizando el botón de Google.\n\n"
+                        + "Saludos,\nEquipo de Clínica Dental");
+    }
 }
